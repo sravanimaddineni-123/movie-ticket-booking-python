@@ -1,94 +1,95 @@
-# Online Movie Ticket Booking System - Console-based Python Program
-
 movies = {
     "1": "Harahara Veeramallu",
     "2": "Kingdom",
-    "3": "bhairavam",
-    "4": "Kgf"
+    "3": "Bhairavam",
+    "4": "KGF"
 }
 
 cities = {
     "1": "Tirupati",
     "2": "Pileru",
-    "3": "Banglore"
+    "3": "Bangalore"
 }
 
 theaters = {
-    "Tirupati": ["NVR Jayashyam Cinema Hall", "NVR Sandhya Cinema Hall", "S V Cineplex","S V Cineplex"],
-    "pileru": ["SV Mahal", "GV Cinemas (Ajantha Theater)" ,"Grauman's Chinese Theatre"],
-    "Banglore": ["PVR Orion Mall", "PVR Vega City","PVR Cinemas Phoenix Mall"]
+    "Tirupati": [
+        "NVR Jayashyam Cinema Hall",
+        "NVR Sandhya Cinema Hall",
+        "S V Cineplex"
+    ],
+    "Pileru": [
+        "SV Mahal",
+        "GV Cinemas (Ajantha Theater)"
+    ],
+    "Bangalore": [
+        "PVR Orion Mall",
+        "PVR Vega City",
+        "PVR Phoenix Mall"
+    ]
 }
 
 show_timings = ["10:00 AM", "1:00 PM", "4:00 PM", "7:00 PM"]
 
 bookings = []
 
-def display_options(options_dict):
-    for key, value in options_dict.items():
+
+def display_options(options):
+    for key, value in options.items():
         print(f"{key}. {value}")
+
 
 def select_movie():
     print("\n🎬 Available Movies:")
     display_options(movies)
     choice = input("Enter movie number: ")
-    movie = movies.get(choice)
-    if not movie:
-        print("❌ Invalid movie selection.")
-    return movie
+    return movies.get(choice)
+
 
 def select_city():
     print("\n🏙️ Available Cities:")
     display_options(cities)
     choice = input("Enter city number: ")
-    city = cities.get(choice)
-    if not city:
-        print("❌ Invalid city selection.")
-    return city
+    return cities.get(choice)
+
 
 def select_theater(city):
-    try:
-        available_theaters = theaters[city]
-    except KeyError:
-        print("❌ No theaters available in the selected city.")
-        return None
-
     print(f"\n🏢 Available Theaters in {city}:")
-    for i, theater in enumerate(available_theaters, start=1):
+    for i, theater in enumerate(theaters[city], start=1):
         print(f"{i}. {theater}")
+
     try:
         choice = int(input("Enter theater number: "))
-        if 1 <= choice <= len(available_theaters):
-            return available_theaters[choice - 1]
-        else:
-            print("❌ Invalid theater number.")
-    except ValueError:
-        print("❌ Please enter a valid number.")
-    return None
+        return theaters[city][choice - 1]
+    except (ValueError, IndexError):
+        print("❌ Invalid theater selection.")
+        return None
+
 
 def select_timing():
     print("\n🕒 Available Show Timings:")
     for i, timing in enumerate(show_timings, start=1):
         print(f"{i}. {timing}")
+
     try:
         choice = int(input("Enter timing number: "))
-        if 1 <= choice <= len(show_timings):
-            return show_timings[choice - 1]
-        else:
-            print("❌ Invalid timing number.")
-    except ValueError:
-        print("❌ Please enter a valid number.")
-    return None
+        return show_timings[choice - 1]
+    except (ValueError, IndexError):
+        print("❌ Invalid timing selection.")
+        return None
+
 
 def book_tickets():
     print("\n📖 Booking Tickets...")
-    name = input("Enter your name (e.g., GJG, AF): ")
+    name = input("Enter your name: ")
 
     movie = select_movie()
     if not movie:
+        print("❌ Invalid movie.")
         return
 
     city = select_city()
     if not city:
+        print("❌ Invalid city.")
         return
 
     theater = select_theater(city)
@@ -100,12 +101,12 @@ def book_tickets():
         return
 
     try:
-        seats = int(input("🎟️ Enter number of seats to book: "))
+        seats = int(input("🎟️ Enter number of seats: "))
         if seats <= 0:
-            print("❌ Number of seats must be positive.")
+            print("❌ Seats must be greater than zero.")
             return
     except ValueError:
-        print("❌ Invalid input for seats.")
+        print("❌ Invalid seat number.")
         return
 
     booking = {
@@ -118,23 +119,29 @@ def book_tickets():
     }
 
     bookings.append(booking)
-    print("\n✅ Booking Confirmed!")
-    print(f"👤 Name: {name}")
-    print(f"🎬 Movie: {movie}")
-    print(f"🏙️ City: {city}")
-    print(f"🏢 Theater: {theater}")
-    print(f"🕒 Time: {timing}")
-    print(f"🎟️ Seats: {seats}")
 
+    print("\n" + "=" * 45)
+    print(" ✅ BOOKING CONFIRMED ")
+    print("=" * 45)
+    for key, value in booking.items():
+        print(f"{key}: {value}")
+
+    print("\n🎉 Your tickets are booked! Enjoy your show 🍿🎬")
+    print("=" * 45)
+
+
+# View all bookings
 def view_bookings():
-    print("\n📄 All Bookings:")
     if not bookings:
-        print("No bookings yet.")
+        print("\n📄 No bookings yet.")
         return
+
+    print("\n📄 Booking History:")
     for i, booking in enumerate(bookings, start=1):
-        print(f"\nBooking {i}:")
+        print(f"\nBooking {i}")
         for key, value in booking.items():
             print(f"{key}: {value}")
+
 
 def main_menu():
     while True:
@@ -142,6 +149,7 @@ def main_menu():
         print("1. Book Tickets")
         print("2. View Bookings")
         print("3. Exit")
+
         choice = input("Enter your choice: ")
 
         if choice == "1":
@@ -149,10 +157,12 @@ def main_menu():
         elif choice == "2":
             view_bookings()
         elif choice == "3":
-            print("Thank you for using the Movie Ticket Booking System! 🎬")
+            print("\n👋 Thank you for using the Movie Ticket Booking System!")
             break
         else:
             print("❌ Invalid choice. Please try again.")
 
+
 if __name__ == "__main__":
     main_menu()
+
