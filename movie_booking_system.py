@@ -39,21 +39,21 @@ def display_options(options):
 
 
 def select_movie():
-    print("\n🎬 Available Movies:")
+    print("\n Available Movies:")
     display_options(movies)
     choice = input("Enter movie number: ")
     return movies.get(choice)
 
 
 def select_city():
-    print("\n🏙️ Available Cities:")
+    print("\n Available Cities:")
     display_options(cities)
     choice = input("Enter city number: ")
     return cities.get(choice)
 
 
 def select_theater(city):
-    print(f"\n🏢 Available Theaters in {city}:")
+    print(f"\n Available Theaters in {city}:")
     for i, theater in enumerate(theaters[city], start=1):
         print(f"{i}. {theater}")
 
@@ -66,7 +66,7 @@ def select_theater(city):
 
 
 def select_timing():
-    print("\n🕒 Available Show Timings:")
+    print("\n Available Show Timings:")
     for i, timing in enumerate(show_timings, start=1):
         print(f"{i}. {timing}")
 
@@ -79,7 +79,7 @@ def select_timing():
 
 
 def book_tickets():
-    print("\n📖 Booking Tickets...")
+    print("\n Booking Tickets...")
     name = input("Enter your name: ")
 
     movie = select_movie()
@@ -145,7 +145,7 @@ def view_bookings():
 
 def main_menu():
     while True:
-        print("\n==== 🎟️ Online Movie Ticket Booking System ====")
+        print("\n====  Online Movie Ticket Booking System ====")
         print("1. Book Tickets")
         print("2. View Bookings")
         print("3. Exit")
@@ -165,4 +165,5 @@ def main_menu():
 
 if __name__ == "__main__":
     main_menu()
+
 
